@@ -41,9 +41,9 @@
     height: 20px;
     margin-top: -10px;
     margin-left: -10px;
-    background: #fff;
+    background: var(--timeline-dot-color);
     border-radius: 10px;
-    border: 4px solid #ce3700;
+    border: 4px solid var(--brand-color);
     z-index: 10;
 }
 
@@ -82,7 +82,7 @@
 }
 
 .desc .time {
-  color: #757575;
+  color: var(--grey-color);
 }
 
 /* ================ Timeline Media Queries ================ */
@@ -126,7 +126,7 @@
   .org-image {
     position: relative;
     margin: 1em 0 0 0;
-    background: rgb(245,245,245);
+    background: var(--surface-color);
     -webkit-box-shadow: 0 0 1px rgba(0,0,0,0.20);
     -moz-box-shadow: 0 0 1px rgba(0,0,0,0.20);
     box-shadow: 0 0 1px rgba(0,0,0,0.20);
@@ -139,7 +139,7 @@
     position: relative;
     margin: 1em 0 0 0;
     padding: 1em;
-    background: rgb(245,245,245);
+    background: var(--surface-color);
     -webkit-box-shadow: 0 0 1px rgba(0,0,0,0.20);
     -moz-box-shadow: 0 0 1px rgba(0,0,0,0.20);
     box-shadow: 0 0 1px rgba(0,0,0,0.20);

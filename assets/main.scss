@@ -27,6 +27,15 @@ $grey-color:       #757575;
 $grey-color-light: lighten($grey-color, 45%);
 $grey-color-dark:  darken($grey-color, 20%);
 
+// Dark theme variables
+$dark-text-color:       #e0e0e0;
+$dark-background-color: #121212;
+$dark-surface-color:    #1e1e1e;
+$dark-brand-color:      #ff8a65;
+$dark-grey-color:       #9e9e9e;
+$dark-grey-color-light: #333333;
+$dark-grey-color-dark:  #bdbdbd;
+
 // Width of the content area
 $content-width:    800px;
 
@@ -47,8 +56,62 @@ $on-laptop:        800px;
   }
 }
 
+// Theme custom properties
+:root {
+  color-scheme: light;
+  --text-color: #{$text-color};
+  --background-color: #{$background-color};
+  --surface-color: #f5f5f5;
+  --code-background-color: #f8f8f8;
+  --brand-color: #{$brand-color};
+  --brand-color-visited: #{darken($brand-color, 10%)};
+  --link-focus-color: #23527c;
+  --on-brand-color: #fff;
+  --grey-color: #{$grey-color};
+  --grey-color-light: #{$grey-color-light};
+  --grey-color-dark: #{$grey-color-dark};
+  --timeline-dot-color: #fff;
+  --image-filter: none;
+}
+
+@mixin dark-theme-colors {
+  color-scheme: dark;
+  --text-color: #{$dark-text-color};
+  --background-color: #{$dark-background-color};
+  --surface-color: #{$dark-surface-color};
+  --code-background-color: #{$dark-surface-color};
+  --brand-color: #{$dark-brand-color};
+  --brand-color-visited: #{$dark-brand-color};
+  --link-focus-color: #{$dark-text-color};
+  --on-brand-color: #{$dark-background-color};
+  --grey-color: #{$dark-grey-color};
+  --grey-color-light: #{$dark-grey-color-light};
+  --grey-color-dark: #{$dark-grey-color-dark};
+  --timeline-dot-color: #{$dark-background-color};
+  --image-filter: brightness(0.8);
+}
+
+:root[data-theme="dark"] {
+  @include dark-theme-colors;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-theme-colors;
+  }
+}
+
 // Import partials from the `whiteglass` theme.
 @import "whiteglass";
+
+img {
+  filter: var(--image-filter);
+  transition: filter 0.2s ease;
+
+  &:hover {
+    filter: none;
+  }
+}
 
 
 // Custom styles
@@ -110,3 +173,4 @@ $on-laptop:        800px;
     font-size: 20px;
   }
 }
+

@@ -15,8 +15,8 @@ dl, dd, ol, ul, figure {
  */
 body {
   font: $base-font-weight #{$base-font-size}/#{$base-line-height} $base-font-family;
-  color: $text-color;
-  background-color: $background-color;
+  color: var(--text-color);
+  background-color: var(--background-color);
   -webkit-text-size-adjust: 100%;
   -webkit-font-feature-settings: "kern" 1;
      -moz-font-feature-settings: "kern" 1;
@@ -106,15 +106,19 @@ h1, h2, h3 {
  * Links
  */
 a {
-  color: $brand-color;
+  color: var(--brand-color);
   text-decoration: none;
 
+  &:focus {
+    color: var(--link-focus-color);
+  }
+
   &:visited {
-    color: darken($brand-color, 10%);
+    color: var(--brand-color-visited);
   }
 
   &:hover {
-    color: $text-color;
+    color: var(--text-color);
     text-decoration: underline;
   }
 }
@@ -125,8 +129,8 @@ a {
  * Blockquotes
  */
 blockquote {
-  color: $grey-color;
-  border-left: 4px solid $grey-color-light;
+  color: var(--grey-color);
+  border-left: 4px solid var(--grey-color-light);
   padding-left: $spacing-unit / 2;
   font-size: 16px;
   letter-spacing: -1px;
@@ -137,7 +141,7 @@ blockquote {
   }
 
   pre, code {
-    color: $text-color;
+    color: var(--text-color);
   }
 }
 
@@ -150,7 +154,7 @@ hr {
   height: 4px;
   margin: $spacing-unit / 2 0;
   border: 0;
-  background-color: $grey-color-light;
+  background-color: var(--grey-color-light);
 }
 
 
@@ -162,9 +166,9 @@ pre,
 code {
   font-family: $monospace-font-family;
   font-size: 13px;
-  border: 1px solid $grey-color-light;
+  border: 1px solid var(--grey-color-light);
   border-radius: 0;
-  background-color: #f8f8f8;
+  background-color: var(--code-background-color);
 }
 
 code {

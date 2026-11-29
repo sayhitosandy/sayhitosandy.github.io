@@ -1,0 +1,13 @@
+[files]
+extend-exclude = [
+    "_data/i18n.yml",
+    "Gemfile.lock",
+    "*.svg",
+]
+
+[default.extend-words]
+Singal = "Singal"
+singal = "singal"
+Rady = "Rady"
+ROUGE = "ROUGE"
+nd = "nd"

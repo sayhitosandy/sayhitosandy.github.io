@@ -1,3 +1,32 @@
+- title: "vLLM-QAIC Plugin for Qualcomm Dragonfly AI Accelerators"
+  image: /resources/img/Encode-Prefill-Decode-DisAgg.png
+  description: "Contributed to the development and optimization of 
+  Qualcomm's vLLM Ahead-of-Time backend, enabling high-performance 
+  LLM inference and serving on Qualcomm Dragonfly AI accelerators. 
+  Worked on integrating hardware-accelerated token generation, 
+  optimizing inference execution, and improving the disaggregated 
+  serving infrastructure, especially for multi-modal LLMs. 
+  Key contributions include on-device sampling, guided decoding,
+  pipelined prefill, custom multi-modal processing, multi-modal chunked 
+  prefill, heterogeneous-KV handling, shared-QID execution, 
+  multi-modal encoder cache, CI test suites, Prometheus and Grafana-powered 
+  observability and monitoring, pre-commit hooks, along with 
+  release engineering, readiness, and integration, and 
+  customer-critical engagements and deployments."
+  github_url: "https://github.com/qualcomm/vllm-qaic/commits?author=quic-sanising"
+  documentation_url: "https://qualcomm.github.io/vllm-qaic/"
+
+- title: "efficient-transformers Library for Qualcomm Dragonfly AI Accelerators"
+  image: /resources/img/efficient-transformers.svg
+  description: "Implemented On Device Sampling in Qualcomm's efficient-transformers library, 
+  enabling sampling operations to execute directly on Qualcomm accelerators rather than the host CPU. 
+  Added repetition penalty, presence penalty, temperature scaling, top-k, top-p, 
+  min-p, guided decoding, greedy, and random sampling techniques, 
+  across causal language models and vision-language models, to reduce host-device 
+  communication overhead and improve inference throughput and scalability."
+  github_url: "https://github.com/qualcomm/efficient-transformers/commits?author=quic-sanising"
+  documentation_url: "https://qualcomm.github.io/efficient-transformers/"
+
 - title: "Limitations of Current RAG Systems for LLMs"
   description: "Performed a detailed analysis to understand the limitations of 
   the existing RAG systems, and identified and provided concrete examples of 

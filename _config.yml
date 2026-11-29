@@ -27,7 +27,7 @@ comments: false
 
 # Plugins
 plugins:
-#  - jekyll-archives
+  # - jekyll-archives
   - jekyll-paginate
   - jekyll-sitemap
 
@@ -50,11 +50,11 @@ kramdown:
   toc_levels: 1..6
 
 # jekyll-archives
-#jekyll-archives:
-#  enabled:
-#    - categories
-#    - tags
-#  layout: category_archives
-#  permalinks:
-#    category: /categories/:name/
-#    tag: /tags/:name/
+# jekyll-archives:
+#   enabled:
+#     - categories
+#     - tags
+#   layout: category_archives
+#   permalinks:
+#     category: /categories/:name/
+#     tag: /tags/:name/

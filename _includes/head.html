@@ -3,6 +3,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Set theme before CSS loads to prevent flash -->
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
     {% assign title = page.title | default: site.title | escape %}
     {% assign canonical = page.url | replace:'index.html','' | absolute_url %}
     {% assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | escape %}

@@ -57,13 +57,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up Ruby 3.1
+      - name: Set up Ruby 4.0
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.1"
-
-      - name: Install gems
-        run: bundle install
+          ruby-version: "4.0"
+          bundler-cache: true
 
       - name: Build site
         run: bundle exec jekyll build --strict_front_matter -d /tmp/site

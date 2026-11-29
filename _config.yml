@@ -34,6 +34,11 @@ plugins:
 # Build settings
 markdown: kramdown
 excerpt_separator: "<!-- more -->"
+sass:
+  silence_deprecations:
+    - import
+    - global-builtin
+    - color-functions
 
 # Outputting
 permalink: /:title/

@@ -1,0 +1,73 @@
+ci:
+  skip:
+    - jekyll-build
+    - suggestion
+
+default_stages:
+  - pre-commit
+  - manual
+
+exclude: ^(_site|\.jekyll-cache|\.sass-cache)/
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ["--maxkb=2500"]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+      - id: trailing-whitespace
+        args: ["--markdown-linebreak-ext=md,markdown"]
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: ["-c", ".yamllint.yml"]
+
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.43.5
+    hooks:
+      - id: typos
+        args: ["--force-exclude"]
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+        language_version: "1.25.0"
+
+  - repo: local
+    hooks:
+      - id: check-filenames
+        name: Check for spaces in all filenames
+        entry: >-
+          bash -c 'git ls-files | grep " "
+          && echo "Filenames should not contain spaces!" && exit 1 || exit 0'
+        language: system
+        always_run: true
+        pass_filenames: false
+
+      - id: jekyll-build
+        name: Build Jekyll site
+        entry: >-
+          bundle exec jekyll build
+          --strict_front_matter -d /tmp/jekyll-precommit-build
+        language: system
+        pass_filenames: false
+
+      # Keep `suggestion` last
+      - id: suggestion
+        name: Suggestion
+        entry: >-
+          bash -c 'echo "To bypass all the pre-commit hooks, add --no-verify
+          to git commit. To skip a specific hook, prefix the commit command
+          with SKIP=<hook-id>."'
+        language: system
+        verbose: true
+        pass_filenames: false

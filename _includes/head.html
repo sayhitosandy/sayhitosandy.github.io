@@ -17,7 +17,9 @@
 
     {% assign title = page.title | default: site.title | escape %}
     {% assign canonical = page.url | replace:'index.html','' | absolute_url %}
-    {% assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | escape %}
+    {% capture about_description %}Hello! I'm {{ site.data.about.author.name }}, {{ site.data.about.current_organization.position }} at {{ site.data.about.current_organization.name | strip }}.{% endcapture %}
+    {% assign about_description = about_description | replace: "..", "." | append: " Explore my research interests, projects, and publications." %}
+    {% assign description = page.description | default: page.excerpt | default: site.description | default: about_description | strip_html | normalize_whitespace | escape %}
     <title>{{ site.title }}</title>
     <meta name="description" content="{{ description }}">
     {% if page.keywords %}

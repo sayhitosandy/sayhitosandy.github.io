@@ -1,9 +1,7 @@
 title: "Sanidhya Singal"
 author: Sanidhya Singal
-description: >-
-  Hello! I'm Sanidhya Singal, a Graduate Student at University of California San Diego.
-  Welcome to my website! Here you can find information regarding my research interests, and a few recent projects and
-  publications.
+# Defaults to a dynamic bio built from _data/about.yml (see _includes/head.html)
+description:
 baseurl: "/"
 url: "https://sayhitosandy.github.io"
 lang: en

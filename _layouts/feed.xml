@@ -19,8 +19,11 @@ layout: null
     <title type="html">{{ site.name | smartify | xml_escape }}</title>
   {% endif %}
 
-  {% if site.description %}
-    <subtitle>{{ site.description | xml_escape }}</subtitle>
+  {% capture about_description %}Hello! I'm {{ site.data.about.author.name }}, {{ site.data.about.current_organization.position }} at {{ site.data.about.current_organization.name | strip }}.{% endcapture %}
+  {% assign about_description = about_description | replace: "..", "." | append: " Explore my research interests, projects, and publications." %}
+  {% assign feed_description = site.description | default: about_description | strip_html | normalize_whitespace %}
+  {% if feed_description != empty %}
+    <subtitle>{{ feed_description | xml_escape }}</subtitle>
   {% endif %}
 
   {% if site.author %}
